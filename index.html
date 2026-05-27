@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Serviceability SQL Generator</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f0f2f5; color: #1a1a2e; min-height: 100vh;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white; padding: 20px 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .header h1 { font-size: 20px; font-weight: 700; }
+  .header p  { font-size: 13px; color: #94a3b8; margin-top: 3px; }
+
+  .main { max-width: 900px; margin: 32px auto; padding: 0 16px 60px; }
+
+  .card {
+    background: white; border-radius: 12px; padding: 28px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 20px;
+  }
+  .card h2 { font-size: 16px; font-weight: 700; margin-bottom: 24px; color: #1e293b; }
+
+  .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+  .hint { font-weight: 400; color: #9ca3af; font-size: 12px; }
+
+  textarea {
+    width: 100%; padding: 10px 12px;
+    border: 1.5px solid #e2e8f0; border-radius: 8px;
+    font-size: 14px; color: #1e293b; background: #f8fafc;
+    transition: border 0.15s; outline: none;
+    resize: vertical; font-family: 'Menlo', monospace;
+  }
+  textarea:focus { border-color: #6366f1; background: white; }
+
+  /* ── Custom Multi-Select ──────────────────────────────────────── */
+  .ms-wrap { position: relative; }
+
+  .ms-trigger {
+    width: 100%; min-height: 42px; padding: 6px 32px 6px 10px;
+    border: 1.5px solid #e2e8f0; border-radius: 8px;
+    background: #f8fafc; cursor: pointer;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 4px;
+    text-align: left; transition: border 0.15s; position: relative;
+  }
+  .ms-trigger:hover, .ms-trigger.open { border-color: #6366f1; background: white; }
+  .ms-trigger::after {
+    content: '▾'; position: absolute; right: 10px; top: 50%;
+    transform: translateY(-50%); color: #9ca3af; font-size: 13px;
+    pointer-events: none;
+  }
+  .ms-trigger.open::after { content: '▴'; }
+
+  .ms-placeholder { color: #9ca3af; font-size: 14px; }
+
+  .ms-chip {
+    background: #ede9fe; color: #5b21b6;
+    padding: 2px 8px; border-radius: 5px;
+    font-size: 12px; font-weight: 600;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .ms-chip.green  { background: #dcfce7; color: #15803d; }
+  .ms-chip.blue   { background: #dbeafe; color: #1d4ed8; }
+  .ms-chip .rm {
+    cursor: pointer; font-size: 11px; opacity: 0.6;
+    line-height: 1;
+  }
+  .ms-chip .rm:hover { opacity: 1; }
+
+  .ms-dropdown {
+    display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0;
+    background: white; border: 1.5px solid #e2e8f0; border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12); z-index: 100;
+    overflow: hidden;
+  }
+  .ms-dropdown.open { display: block; }
+
+  .ms-all {
+    padding: 9px 14px; border-bottom: 1px solid #f1f5f9;
+    display: flex; align-items: center; gap: 8px;
+    cursor: pointer; font-size: 13px; font-weight: 600; color: #374151;
+  }
+  .ms-all:hover { background: #f8fafc; }
+
+  .ms-option {
+    padding: 9px 14px;
+    display: flex; align-items: center; gap: 9px;
+    cursor: pointer; font-size: 13.5px; color: #1e293b;
+    transition: background 0.1s;
+  }
+  .ms-option:hover { background: #f0f4ff; }
+  .ms-option input[type=checkbox] { accent-color: #6366f1; width: 15px; height: 15px; cursor: pointer; }
+
+  .ms-option .opt-meta { font-size: 11px; color: #94a3b8; margin-left: auto; }
+
+  /* ── Tabs ───────────────────────────────────────────────────── */
+  .tabs { display: flex; gap: 4px; margin-bottom: 16px; border-bottom: 2px solid #e2e8f0; }
+  .tab {
+    padding: 8px 18px; border: none; background: none; cursor: pointer;
+    font-size: 14px; font-weight: 500; color: #64748b;
+    border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.15s;
+  }
+  .tab.active { color: #6366f1; border-bottom-color: #6366f1; }
+
+  /* ── Dropzone ───────────────────────────────────────────────── */
+  .dropzone {
+    border: 2px dashed #cbd5e1; border-radius: 10px; padding: 28px 20px;
+    text-align: center; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    color: #64748b; font-size: 14px; background: #f8fafc; transition: all 0.2s;
+  }
+  .dropzone:hover, .dropzone.drag { border-color: #6366f1; background: #eef2ff; color: #4f46e5; }
+  .dropzone.has-file { border-color: #22c55e; background: #f0fdf4; color: #15803d; flex-direction: row; justify-content: center; }
+  .dropzone .dz-icon { font-size: 26px; }
+  .remove-file { background: none; border: none; cursor: pointer; color: #ef4444; font-size: 18px; margin-left: 8px; }
+
+  .count-badge {
+    display: inline-block; margin-top: 6px;
+    background: #dbeafe; color: #1d4ed8;
+    padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 600;
+  }
+
+  /* ── Buttons ────────────────────────────────────────────────── */
+  .btn-primary {
+    width: 100%; padding: 13px;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: white; border: none; border-radius: 9px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: opacity 0.2s, transform 0.1s; margin-top: 4px;
+  }
+  .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+  .btn-secondary {
+    padding: 9px 18px; background: #f1f5f9; color: #475569;
+    border: 1.5px solid #e2e8f0; border-radius: 8px;
+    font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+  }
+  .btn-secondary:hover { background: #e2e8f0; }
+
+  .alert { padding: 12px 16px; border-radius: 8px; font-size: 14px; margin-bottom: 16px; }
+  .alert.error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+
+  /* ── Result ─────────────────────────────────────────────────── */
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px,1fr)); gap: 12px; margin: 20px 0; }
+  .stat-box { padding: 16px; border-radius: 10px; text-align: center; }
+  .stat-value { font-size: 28px; font-weight: 800; }
+  .stat-label { font-size: 12px; font-weight: 500; margin-top: 4px; }
+  .stat-box.blue   { background: #dbeafe; color: #1d4ed8; }
+  .stat-box.purple { background: #ede9fe; color: #6d28d9; }
+  .stat-box.green  { background: #dcfce7; color: #15803d; }
+
+  .summary-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .stag { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .stag.purple { background: #ede9fe; color: #5b21b6; }
+  .stag.green  { background: #dcfce7; color: #15803d; }
+  .stag.blue   { background: #dbeafe; color: #1d4ed8; }
+
+  .sql-output-header {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+  }
+  .sql-output-header span { font-size: 14px; font-weight: 600; color: #374151; }
+  .copy-btn {
+    padding: 6px 14px; background: #f1f5f9; border: 1.5px solid #e2e8f0;
+    border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
+    color: #475569; transition: all 0.15s;
+  }
+  .copy-btn:hover { background: #dbeafe; border-color: #93c5fd; color: #1d4ed8; }
+  .copy-btn.copied { background: #dcfce7; border-color: #86efac; color: #15803d; }
+
+  .sql-box {
+    background: #1e293b; color: #e2e8f0; border-radius: 10px;
+    padding: 18px; font-family: 'Menlo', 'Consolas', monospace;
+    font-size: 12.5px; line-height: 1.7;
+    max-height: 440px; overflow-y: auto;
+    white-space: pre;
+  }
+
+  .download-btn {
+    width: 100%; padding: 11px; margin-top: 14px;
+    background: linear-gradient(135deg, #059669, #047857);
+    color: white; border: none; border-radius: 8px;
+    font-size: 14px; font-weight: 700; cursor: pointer; transition: opacity 0.2s;
+  }
+  .download-btn:hover { opacity: 0.9; }
+  .reset-row { margin-top: 12px; }
+
+  @media (max-width: 640px) {
+    .row-3 { grid-template-columns: 1fr; }
+    .stat-grid { grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>⚡ Serviceability SQL Generator</h1>
+  <p>Select providers, verticals & service types → upload pincodes → download ready-to-run SQL</p>
+</div>
+
+<div class="main">
+
+  <!-- ── FORM ──────────────────────────────────────────────────── -->
+  <div class="card" id="formCard">
+    <h2>Configure Mapping</h2>
+
+    <div class="row-3">
+
+      <!-- Provider multi-select -->
+      <div class="field">
+        <label>Providers</label>
+        <div class="ms-wrap" id="ms-provider">
+          <div class="ms-trigger" id="ms-provider-trigger" onclick="toggleDropdown('provider')">
+            <span class="ms-placeholder" id="ms-provider-placeholder">Select providers…</span>
+          </div>
+          <div class="ms-dropdown" id="ms-provider-dropdown">
+            <div class="ms-all" onclick="selectAll('provider')">
+              <input type="checkbox" id="ms-provider-all" onclick="event.stopPropagation(); selectAll('provider')" />
+              <span>Select All</span>
+            </div>
+            <div class="ms-option" onclick="toggleOption('provider','DrinkPrime|EXTERNAL')">
+              <input type="checkbox" data-val="DrinkPrime|EXTERNAL" /> DrinkPrime <span class="opt-meta">External</span>
+            </div>
+            <div class="ms-option" onclick="toggleOption('provider','Haier|EXTERNAL')">
+              <input type="checkbox" data-val="Haier|EXTERNAL" /> Haier <span class="opt-meta">External</span>
+            </div>
+            <div class="ms-option" onclick="toggleOption('provider','Jeeves|EXTERNAL')">
+              <input type="checkbox" data-val="Jeeves|EXTERNAL" /> Jeeves <span class="opt-meta">External</span>
+            </div>
+            <div class="ms-option" onclick="toggleOption('provider','Soldrit|EXTERNAL')">
+              <input type="checkbox" data-val="Soldrit|EXTERNAL" /> Soldrit <span class="opt-meta">External</span>
+            </div>
+            <div class="ms-option" onclick="toggleOption('provider','Sportsadda|EXTERNAL')">
+              <input type="checkbox" data-val="Sportsadda|EXTERNAL" /> Sportsadda <span class="opt-meta">External</span>
+            </div>
+            <div class="ms-option" onclick="toggleOption('provider','Zunepure|EXTERNAL')">
+              <input type="checkbox" data-val="Zunepure|EXTERNAL" /> Zunepure <span class="opt-meta">External</span>
+            </div>
+            <div class="ms-option" onclick="toggleOption('provider','livpure|EXTERNAL')">
+              <input type="checkbox" data-val="livpure|EXTERNAL" /> livpure <span class="opt-meta">External</span>
+            </div>
+            <div class="ms-option" onclick="toggleOption('provider','GARUDA|INTERNAL')">
+              <input type="checkbox" data-val="GARUDA|INTERNAL" /> GARUDA <span class="opt-meta">Internal</span>
+            </div>
+            <div class="ms-option" onclick="toggleOption('provider','HOK|INTERNAL')">
+              <input type="checkbox" data-val="HOK|INTERNAL" /> HOK <span class="opt-meta">Internal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vertical multi-select -->
+      <div class="field">
+        <label>Verticals</label>
+        <div class="ms-wrap" id="ms-vertical">
+          <div class="ms-trigger" id="ms-vertical-trigger" onclick="toggleDropdown('vertical')">
+            <span class="ms-placeholder" id="ms-vertical-placeholder">Select verticals…</span>
+          </div>
+          <div class="ms-dropdown" id="ms-vertical-dropdown">
+            <div class="ms-all" onclick="selectAll('vertical')">
+              <input type="checkbox" id="ms-vertical-all" onclick="event.stopPropagation(); selectAll('vertical')" />
+              <span>Select All</span>
+            </div>
+            <div class="ms-option" onclick="toggleOption('vertical','FURLENCO_RENTAL')">
+              <input type="checkbox" data-val="FURLENCO_RENTAL" /> FURLENCO_RENTAL
+            </div>
+            <div class="ms-option" onclick="toggleOption('vertical','FURLENCO_SALE')">
+              <input type="checkbox" data-val="FURLENCO_SALE" /> FURLENCO_SALE
+            </div>
+            <div class="ms-option" onclick="toggleOption('vertical','UNLMTD')">
+              <input type="checkbox" data-val="UNLMTD" /> UNLMTD
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service Type multi-select -->
+      <div class="field">
+        <label>Service Types</label>
+        <div class="ms-wrap" id="ms-svctype">
+          <div class="ms-trigger" id="ms-svctype-trigger" onclick="toggleDropdown('svctype')">
+            <span class="ms-placeholder" id="ms-svctype-placeholder">Select service types…</span>
+          </div>
+          <div class="ms-dropdown" id="ms-svctype-dropdown">
+            <div class="ms-all" onclick="selectAll('svctype')">
+              <input type="checkbox" id="ms-svctype-all" onclick="event.stopPropagation(); selectAll('svctype')" />
+              <span>Select All</span>
+            </div>
+            <div class="ms-option" onclick="toggleOption('svctype','DELIVERY')">
+              <input type="checkbox" data-val="DELIVERY" /> DELIVERY
+            </div>
+            <div class="ms-option" onclick="toggleOption('svctype','MAINTENANCE')">
+              <input type="checkbox" data-val="MAINTENANCE" /> MAINTENANCE
+            </div>
+            <div class="ms-option" onclick="toggleOption('svctype','PICKUP')">
+              <input type="checkbox" data-val="PICKUP" /> PICKUP
+            </div>
+            <div class="ms-option" onclick="toggleOption('svctype','REPAIR')">
+              <input type="checkbox" data-val="REPAIR" /> REPAIR
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /row-3 -->
+
+    <!-- Pincode input tabs -->
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('paste', this)">✏️ Paste Pincodes</button>
+      <button class="tab" onclick="switchTab('file', this)">📁 Upload CSV / Excel</button>
+    </div>
+
+    <div id="tab-paste">
+      <div class="field">
+        <label>Pincodes <span class="hint">(comma or newline separated)</span></label>
+        <textarea id="pinText" rows="6"
+          placeholder="560001&#10;560002&#10;560003&#10;or: 560001, 560002, 560003"
+          oninput="updatePinCount()"></textarea>
+        <span id="pinCount" class="count-badge" style="display:none"></span>
+      </div>
+    </div>
+
+    <div id="tab-file" style="display:none">
+      <div class="field">
+        <label>Upload CSV or Excel <span class="hint">(must have a column named "pincode")</span></label>
+        <div class="dropzone" id="dropzone"
+          onclick="document.getElementById('fileInput').click()"
+          ondragover="event.preventDefault(); this.classList.add('drag')"
+          ondragleave="this.classList.remove('drag')"
+          ondrop="handleDrop(event)">
+          <span class="dz-icon" id="dzIcon">☁️</span>
+          <span id="dzText">Drag & drop or <u>browse</u></span>
+          <span class="hint" id="dzHint">CSV or .xlsx / .xls</span>
+        </div>
+        <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display:none"
+          onchange="handleFileSelect(this.files[0])" />
+      </div>
+      <div class="field">
+        <label>Additional pincodes <span class="hint">(optional — combined with file)</span></label>
+        <textarea id="pinTextExtra" rows="3" placeholder="560001, 560002"></textarea>
+      </div>
+    </div>
+
+    <div class="alert error" id="errorBox" style="display:none"></div>
+
+    <button class="btn-primary" onclick="generate()">🛠️ Generate SQL Script</button>
+  </div>
+
+  <!-- ── RESULT ─────────────────────────────────────────────────── -->
+  <div id="resultCard" style="display:none">
+    <div class="card">
+      <h2>✅ SQL Generated</h2>
+
+      <div class="summary-tags" id="summaryTags"></div>
+
+      <div class="stat-grid">
+        <div class="stat-box blue">
+          <div class="stat-value" id="statPincodes">0</div>
+          <div class="stat-label">Pincodes</div>
+        </div>
+        <div class="stat-box purple">
+          <div class="stat-value" id="statCombos">0</div>
+          <div class="stat-label">Vertical × Pincode</div>
+        </div>
+        <div class="stat-box green">
+          <div class="stat-value" id="statRows">0</div>
+          <div class="stat-label">Max Rows to Insert</div>
+        </div>
+      </div>
+
+      <div class="sql-output-header">
+        <span>Generated SQL</span>
+        <button class="copy-btn" id="copyBtn" onclick="copySQL()">📋 Copy</button>
+      </div>
+      <div class="sql-box" id="sqlBox"></div>
+
+      <button class="download-btn" onclick="downloadSQL()">⬇️ Download .sql file</button>
+
+      <div class="reset-row">
+        <button class="btn-secondary" onclick="reset()">← Generate Another</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+// ── State ────────────────────────────────────────────────────────────────────
+const msState = { provider: new Set(), vertical: new Set(), svctype: new Set() };
+const chipColors = { provider: '', vertical: 'green', svctype: 'blue' };
+let activeTab = 'paste';
+let uploadedPincodes = [];
+let generatedSQL = '';
+
+// ── Multi-select helpers ─────────────────────────────────────────────────────
+function toggleDropdown(id) {
+  const dd  = document.getElementById(`ms-${id}-dropdown`);
+  const tr  = document.getElementById(`ms-${id}-trigger`);
+  const open = dd.classList.contains('open');
+  // close all others
+  document.querySelectorAll('.ms-dropdown').forEach(d => d.classList.remove('open'));
+  document.querySelectorAll('.ms-trigger').forEach(t => t.classList.remove('open'));
+  if (!open) { dd.classList.add('open'); tr.classList.add('open'); }
+}
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.ms-wrap')) {
+    document.querySelectorAll('.ms-dropdown').forEach(d => d.classList.remove('open'));
+    document.querySelectorAll('.ms-trigger').forEach(t => t.classList.remove('open'));
+  }
+});
+
+function toggleOption(id, val) {
+  const set = msState[id];
+  if (set.has(val)) set.delete(val); else set.add(val);
+  // sync checkbox
+  const cb = document.querySelector(`#ms-${id}-dropdown input[data-val="${val}"]`);
+  if (cb) cb.checked = set.has(val);
+  updateAllCheckbox(id);
+  renderTrigger(id);
+}
+
+function selectAll(id) {
+  const allCb   = document.getElementById(`ms-${id}-all`);
+  const options = document.querySelectorAll(`#ms-${id}-dropdown input[data-val]`);
+  const set     = msState[id];
+  const checking = !allCb.checked; // will be toggled
+  allCb.checked = checking;
+  options.forEach(cb => { cb.checked = checking; checking ? set.add(cb.dataset.val) : set.delete(cb.dataset.val); });
+  renderTrigger(id);
+}
+
+function updateAllCheckbox(id) {
+  const options = document.querySelectorAll(`#ms-${id}-dropdown input[data-val]`);
+  const set     = msState[id];
+  const allCb   = document.getElementById(`ms-${id}-all`);
+  allCb.checked = options.length > 0 && [...options].every(cb => set.has(cb.dataset.val));
+}
+
+function renderTrigger(id) {
+  const trigger  = document.getElementById(`ms-${id}-trigger`);
+  const ph       = document.getElementById(`ms-${id}-placeholder`);
+  const set      = msState[id];
+  const color    = chipColors[id];
+
+  // remove old chips & placeholder
+  trigger.querySelectorAll('.ms-chip, .ms-placeholder').forEach(el => el.remove());
+
+  if (set.size === 0) {
+    const span = document.createElement('span');
+    span.className = 'ms-placeholder';
+    span.id = `ms-${id}-placeholder`;
+    span.textContent = { provider: 'Select providers…', vertical: 'Select verticals…', svctype: 'Select service types…' }[id];
+    trigger.appendChild(span);
+    return;
+  }
+
+  set.forEach(val => {
+    const label = val.split('|')[0]; // strip |EXTERNAL etc
+    const chip  = document.createElement('span');
+    chip.className = `ms-chip ${color}`;
+    chip.innerHTML = `${label} <span class="rm" onclick="event.stopPropagation(); toggleOption('${id}','${val}')">✕</span>`;
+    trigger.appendChild(chip);
+  });
+}
+
+// ── Tab switching ─────────────────────────────────────────────────────────────
+function switchTab(name, btn) {
+  activeTab = name;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-paste').style.display = name === 'paste' ? '' : 'none';
+  document.getElementById('tab-file').style.display  = name === 'file'  ? '' : 'none';
+}
+
+// ── Pincode count ─────────────────────────────────────────────────────────────
+function updatePinCount() {
+  const pins = parsePinText(document.getElementById('pinText').value);
+  const el   = document.getElementById('pinCount');
+  if (pins.length > 0) {
+    el.style.display = '';
+    el.textContent = `${pins.length} pincode${pins.length > 1 ? 's' : ''} detected`;
+  } else { el.style.display = 'none'; }
+}
+
+// ── File handling ─────────────────────────────────────────────────────────────
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('dropzone').classList.remove('drag');
+  const f = e.dataTransfer.files[0];
+  if (f) processFile(f);
+}
+function handleFileSelect(f) { if (f) processFile(f); }
+
+function processFile(file) {
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      let pins = [];
+      if (file.name.toLowerCase().endsWith('.csv')) {
+        const lines  = e.target.result.split('\n');
+        const header = lines[0].toLowerCase().split(',').map(h => h.trim().replace(/"/g,''));
+        const idx    = header.findIndex(h => h === 'pincode');
+        if (idx < 0) return showError('CSV must have a column named "pincode"');
+        for (let i = 1; i < lines.length; i++) {
+          const p = parseInt(lines[i].split(',')[idx]);
+          if (!isNaN(p)) pins.push(p);
+        }
+      } else {
+        const wb   = XLSX.read(e.target.result, { type: 'array' });
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
+        rows.forEach(row => {
+          const p = parseInt(row['pincode'] || row['Pincode'] || Object.values(row)[0]);
+          if (!isNaN(p)) pins.push(p);
+        });
+      }
+      uploadedPincodes = pins;
+      setDropzoneDone(file.name, pins.length);
+    } catch (err) { showError('Could not parse file: ' + err.message); }
+  };
+  file.name.toLowerCase().endsWith('.csv') ? reader.readAsText(file) : reader.readAsArrayBuffer(file);
+}
+
+function setDropzoneDone(name, count) {
+  const dz = document.getElementById('dropzone');
+  dz.classList.add('has-file');
+  document.getElementById('dzIcon').textContent = '📄';
+  document.getElementById('dzText').innerHTML =
+    `<strong>${name}</strong> — ${count} pincodes &nbsp;` +
+    `<button class="remove-file" onclick="removeFile(event)">✕</button>`;
+  document.getElementById('dzHint').style.display = 'none';
+}
+
+function removeFile(e) {
+  e.stopPropagation();
+  uploadedPincodes = [];
+  const dz = document.getElementById('dropzone');
+  dz.classList.remove('has-file');
+  document.getElementById('dzIcon').textContent = '☁️';
+  document.getElementById('dzText').innerHTML = 'Drag & drop or <u>browse</u>';
+  document.getElementById('dzHint').style.display = '';
+  document.getElementById('fileInput').value = '';
+}
+
+// ── Parse pasted pincodes ─────────────────────────────────────────────────────
+function parsePinText(text) {
+  return [...new Set(
+    text.split(/[\n,\s]+/).map(p => parseInt(p.trim())).filter(p => !isNaN(p) && p > 0)
+  )];
+}
+
+function collectPincodes() {
+  const textEl = document.getElementById(activeTab === 'paste' ? 'pinText' : 'pinTextExtra');
+  return [...new Set([...uploadedPincodes, ...parsePinText(textEl.value)])];
+}
+
+// ── Error display ─────────────────────────────────────────────────────────────
+function showError(msg) {
+  const el = document.getElementById('errorBox');
+  el.textContent = msg; el.style.display = '';
+}
+function clearError() { document.getElementById('errorBox').style.display = 'none'; }
+
+// ── Generate SQL ──────────────────────────────────────────────────────────────
+function generate() {
+  clearError();
+
+  const providers    = [...msState.provider];
+  const verticals    = [...msState.vertical];
+  const serviceTypes = [...msState.svctype];
+  const pincodes     = collectPincodes();
+
+  if (providers.length    === 0) return showError('Please select at least one provider.');
+  if (verticals.length    === 0) return showError('Please select at least one vertical.');
+  if (serviceTypes.length === 0) return showError('Please select at least one service type.');
+  if (pincodes.length     === 0) return showError('No valid pincodes found. Please paste or upload some.');
+
+  const updatedBy  = 'serviceability-dashboard';
+  const now        = new Date().toLocaleString();
+
+  // Build providers VALUES list: ('DrinkPrime','EXTERNAL'), ('Jeeves','EXTERNAL')
+  const provValues = providers.map(p => {
+    const [name, type] = p.split('|');
+    return `('${name}','${type}')`;
+  }).join(',\n          ');
+
+  const vertArray  = verticals.map(v => `'${v}'`).join(', ');
+  const svcArray   = serviceTypes.map(s => `'${s}'`).join(', ');
+  const pinArray   = pincodes.join(', ');
+
+  const maxRows = pincodes.length * verticals.length * providers.length * serviceTypes.length;
+
+  const sql =
+`-- ================================================================
+-- Serviceability Mapping Script
+-- Providers     : ${providers.map(p => p.split('|')[0]).join(', ')}
+-- Verticals     : ${verticals.join(', ')}
+-- Service Types : ${serviceTypes.join(', ')}
+-- Pincodes      : ${pincodes.length}
+-- Max rows      : ${maxRows}
+-- Generated     : ${now}
+-- ================================================================
+
+DO $$
+DECLARE
+  v_pincode    BIGINT;
+  v_vertical   TEXT;
+  vs_id        BIGINT;
+  v_new_vs     INT := 0;
+  v_new_cp     INT := 0;
+  v_rows       INT;
+BEGIN
+
+  FOREACH v_vertical IN ARRAY ARRAY[${vertArray}]
+  LOOP
+
+    FOREACH v_pincode IN ARRAY ARRAY[${pinArray}]
+    LOOP
+
+      -- 1. Get existing active vertical_serviceability row
+      SELECT id INTO vs_id
+      FROM serviceability_evolve.vertical_serviceability
+      WHERE pincode    = v_pincode
+        AND vertical   = v_vertical
+        AND can_service = 'true';
+
+      -- 2. Create if missing
+      IF vs_id IS NULL THEN
+        INSERT INTO serviceability_evolve.vertical_serviceability
+          (pincode, vertical, can_service, created_by, updated_by)
+        VALUES
+          (v_pincode, v_vertical, 'true', '${updatedBy}', '${updatedBy}')
+        RETURNING id INTO vs_id;
+        v_new_vs := v_new_vs + 1;
+      END IF;
+
+      -- 3. Insert provider × service_type combinations (skip already-mapped)
+      INSERT INTO serviceability_evolve.configured_providers
+        (vertical_serviceability_id, service_type, provider, provider_type, created_by, updated_by)
+      SELECT
+        vs_id,
+        svc,
+        prov.name,
+        prov.ptype,
+        '${updatedBy}',
+        '${updatedBy}'
+      FROM (VALUES
+          ${provValues}
+        ) AS prov(name, ptype)
+      CROSS JOIN unnest(ARRAY[${svcArray}]) AS svc
+      WHERE NOT EXISTS (
+        SELECT 1
+        FROM serviceability_evolve.configured_providers cp
+        WHERE cp.vertical_serviceability_id = vs_id
+          AND cp.service_type = svc
+          AND cp.provider     = prov.name
+      );
+
+      GET DIAGNOSTICS v_rows = ROW_COUNT;
+      v_new_cp := v_new_cp + v_rows;
+
+    END LOOP; -- pincodes
+
+  END LOOP; -- verticals
+
+  RAISE NOTICE '✅ Done | New vertical rows: % | New provider mappings inserted: %',
+    v_new_vs, v_new_cp;
+
+END $$;
+`;
+
+  generatedSQL = sql;
+
+  // ── Summary tags
+  const tagsEl = document.getElementById('summaryTags');
+  tagsEl.innerHTML = '';
+  providers.forEach(p => { const t = document.createElement('span'); t.className = 'stag purple'; t.textContent = p.split('|')[0]; tagsEl.appendChild(t); });
+  verticals.forEach(v => { const t = document.createElement('span'); t.className = 'stag green'; t.textContent = v; tagsEl.appendChild(t); });
+  serviceTypes.forEach(s => { const t = document.createElement('span'); t.className = 'stag blue'; t.textContent = s; tagsEl.appendChild(t); });
+
+  document.getElementById('statPincodes').textContent = pincodes.length;
+  document.getElementById('statCombos').textContent   = pincodes.length * verticals.length;
+  document.getElementById('statRows').textContent     = maxRows;
+  document.getElementById('sqlBox').textContent       = sql;
+  document.getElementById('formCard').style.display   = 'none';
+  document.getElementById('resultCard').style.display = '';
+  document.getElementById('copyBtn').classList.remove('copied');
+  document.getElementById('copyBtn').textContent      = '📋 Copy';
+}
+
+// ── Copy / Download / Reset ───────────────────────────────────────────────────
+function copySQL() {
+  navigator.clipboard.writeText(generatedSQL).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '✅ Copied!'; btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '📋 Copy'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+function downloadSQL() {
+  const blob = new Blob([generatedSQL], { type: 'text/plain' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  const provs = [...msState.provider].map(p => p.split('|')[0]).join('-');
+  const verts = [...msState.vertical].join('-');
+  a.download  = `serviceability_${provs}_${verts}_${Date.now()}.sql`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function reset() {
+  generatedSQL = ''; uploadedPincodes = [];
+  document.getElementById('resultCard').style.display = 'none';
+  document.getElementById('formCard').style.display   = '';
+  document.getElementById('pinText').value = '';
+  document.getElementById('pinTextExtra').value = '';
+  document.getElementById('pinCount').style.display = 'none';
+  removeFile({ stopPropagation: () => {} });
+}
+</script>
+</body>
+</html>

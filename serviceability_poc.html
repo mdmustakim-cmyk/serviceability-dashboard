@@ -8,229 +8,223 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"/>
 <style>
-/* ── Reset ─────────────────────────────────────────────────────────── */
+/* ── Reset ─────────────────────────────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
-/* ── Furlenco Design Tokens ─────────────────────────────────────────── */
+/* ── Furlenco Design Tokens ─────────────────────────────────────── */
 :root{
-  /* Brand — Coral */
-  --coral:#FF6B6B;
-  --coral-deep:#E85555;
-  --coral-light:#FFE5E5;
-  --coral-mid:#FFBBBB;
-  --coral-glow:rgba(255,107,107,0.20);
+  --coral:#FF6B6B; --coral-deep:#E85555;
+  --coral-light:#FFE5E5; --coral-mid:#FFBBBB;
+  --coral-glow:rgba(255,107,107,.20);
 
-  /* Brand — Teal */
-  --teal:#4ECDC4;
-  --teal-deep:#3DB8AF;
-  --teal-mint:#E8F8F7;
-  --teal-glow:rgba(78,205,196,0.20);
+  --teal:#4ECDC4; --teal-deep:#3DB8AF;
+  --teal-mint:#E8F8F7; --teal-glow:rgba(78,205,196,.20);
 
-  /* Text */
-  --charcoal:#2C3E50;
-  --slate:#5A6C7D;
-  --coolgray:#8B9DAF;
-  --lightgray:#E8ECF0;
-  --whisper:#F7F9FB;
-  --white:#FFFFFF;
+  --charcoal:#2C3E50; --slate:#5A6C7D;
+  --coolgray:#8B9DAF; --lightgray:#E8ECF0;
+  --whisper:#F7F9FB; --white:#FFFFFF;
 
-  /* Semantic */
-  --green:#27AE60;
-  --green-tint:#E9F7EF;
-  --green-soft:#C8EDD8;
-  --blue:#2980B9;
-  --blue-tint:#EBF5FB;
-  --blue-soft:#C8E3F5;
-  --red:#D4183D;
-  --red-tint:#FDEAEE;
+  --green:#27AE60; --green-tint:#E9F7EF; --green-soft:#C8EDD8;
+  --blue:#2980B9;  --blue-tint:#EBF5FB;  --blue-soft:#C8E3F5;
+  --red:#D4183D;   --red-tint:#FDEAEE;
 
-  /* Shadows */
-  --shadow:0 4px 12px rgba(44,62,80,0.08);
-  --shadow-lg:0 8px 24px rgba(44,62,80,0.14);
-  --shadow-btn-coral:0 4px 16px rgba(255,107,107,0.38);
-  --shadow-btn-teal:0 4px 16px rgba(78,205,196,0.38);
+  --shadow:0 4px 12px rgba(44,62,80,.08);
+  --shadow-lg:0 8px 24px rgba(44,62,80,.14);
+  --shadow-btn-coral:0 4px 16px rgba(255,107,107,.38);
+  --shadow-btn-teal:0 4px 16px rgba(78,205,196,.38);
 
-  /* Geometry */
-  --radius:12px;
-  --radius-sm:8px;
-  --radius-xs:4px;
-  --radius-pill:100px;
+  --radius:12px; --radius-sm:8px; --radius-xs:4px; --radius-pill:100px;
+  --fast:150ms cubic-bezier(.4,0,.2,1);
+  --std:250ms cubic-bezier(.4,0,.2,1);
+  --slow:400ms cubic-bezier(.4,0,.2,1);
 
-  /* Motion */
-  --fast:150ms cubic-bezier(0.4,0,0.2,1);
-  --std:250ms cubic-bezier(0.4,0,0.2,1);
-  --slow:400ms cubic-bezier(0.4,0,0.2,1);
+  /* Layout */
+  --header-h:64px;
+  --nav-h:52px;
 }
 
 html{scroll-behavior:smooth}
 body{
   font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  background:var(--whisper);
-  color:var(--charcoal);
-  min-height:100vh;
-  -webkit-font-smoothing:antialiased;
-  line-height:1.5;
+  background:var(--whisper); color:var(--charcoal);
+  min-height:100vh; -webkit-font-smoothing:antialiased; line-height:1.5;
 }
 
-/* ── Typography helpers ─────────────────────────────────────────────── */
-.font-display{font-family:'Poppins',sans-serif}
-
-/* ── Header ─────────────────────────────────────────────────────────── */
+/* ── Header ──────────────────────────────────────────────────────── */
 .header{
-  background:var(--charcoal);
-  color:var(--white);
-  padding:0 28px;
-  box-shadow:0 2px 20px rgba(44,62,80,0.30);
-  position:sticky;top:0;z-index:200;
+  background:var(--charcoal); color:var(--white);
+  padding:0 clamp(16px,4vw,28px);
+  box-shadow:0 2px 20px rgba(44,62,80,.30);
+  position:sticky; top:0; z-index:200; height:var(--header-h);
 }
 .header-inner{
-  max-width:1000px;margin:0 auto;
-  display:flex;align-items:center;justify-content:space-between;
-  height:68px;
+  max-width:1000px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  height:100%; gap:12px;
 }
-.logo-area{display:flex;align-items:center;gap:14px}
+.logo-area{display:flex; align-items:center; gap:12px; min-width:0}
 .logo-mark{
-  width:40px;height:40px;border-radius:10px;
+  width:38px; height:38px; border-radius:10px; flex-shrink:0;
   background:linear-gradient(135deg,var(--coral),var(--coral-deep));
-  display:flex;align-items:center;justify-content:center;
-  font-family:'Poppins',sans-serif;font-size:20px;font-weight:800;
-  color:white;letter-spacing:-1px;
-  box-shadow:0 3px 10px rgba(255,107,107,0.50);
-  flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Poppins',sans-serif; font-size:19px; font-weight:800;
+  color:white; box-shadow:0 3px 10px rgba(255,107,107,.50);
 }
 .logo-text h1{
-  font-family:'Poppins',sans-serif;
-  font-size:17px;font-weight:700;letter-spacing:-.3px;
-  color:var(--white);
+  font-family:'Poppins',sans-serif; font-size:16px; font-weight:700;
+  color:var(--white); white-space:nowrap; overflow:hidden;
+  text-overflow:ellipsis;
 }
-.logo-text p{font-size:11.5px;color:var(--coolgray);margin-top:1px}
+.logo-text p{font-size:11px; color:var(--coolgray); margin-top:1px; white-space:nowrap}
 .header-badge{
-  font-size:11px;font-weight:600;font-family:'Inter',sans-serif;
-  background:rgba(255,107,107,0.15);color:var(--coral);
-  padding:4px 12px;border-radius:var(--radius-pill);
-  border:1px solid rgba(255,107,107,0.30);
-  letter-spacing:.2px;
+  font-size:11px; font-weight:600; white-space:nowrap; flex-shrink:0;
+  background:rgba(255,107,107,.15); color:var(--coral);
+  padding:4px 11px; border-radius:var(--radius-pill);
+  border:1px solid rgba(255,107,107,.30);
 }
 
-/* ── Page nav ───────────────────────────────────────────────────────── */
+/* ── Page Nav ────────────────────────────────────────────────────── */
 .page-nav{
-  background:var(--white);
-  border-bottom:1px solid var(--lightgray);
-  position:sticky;top:68px;z-index:190;
-  box-shadow:0 2px 8px rgba(44,62,80,0.05);
+  background:var(--white); border-bottom:1px solid var(--lightgray);
+  position:sticky; top:var(--header-h); z-index:190;
+  box-shadow:0 2px 8px rgba(44,62,80,.05);
+  height:var(--nav-h);
 }
 .page-nav-inner{
-  max-width:1000px;margin:0 auto;padding:0 28px;
-  display:flex;gap:4px;
+  max-width:1000px; margin:0 auto;
+  padding:0 clamp(8px,3vw,28px);
+  display:flex; height:100%;
+  /* allow scroll if needed but clip visually */
+  overflow-x:auto; overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
 }
+.page-nav-inner::-webkit-scrollbar{display:none}
+
 .page-tab{
-  padding:16px 22px;border:none;background:none;cursor:pointer;
-  font-family:'Inter',sans-serif;font-size:14px;font-weight:600;
-  color:var(--coolgray);
-  border-bottom:3px solid transparent;margin-bottom:-1px;
+  padding:0 clamp(12px,2.5vw,22px);
+  border:none; background:none; cursor:pointer;
+  font-family:'Inter',sans-serif; font-size:clamp(12px,1.8vw,14px);
+  font-weight:600; color:var(--coolgray);
+  border-bottom:3px solid transparent; margin-bottom:-1px;
   transition:color var(--std),border-color var(--std);
-  display:flex;align-items:center;gap:8px;
+  display:flex; align-items:center; gap:7px;
+  white-space:nowrap; flex-shrink:0; height:100%;
 }
 .page-tab:hover{color:var(--slate)}
-.page-tab.active{color:var(--coral);border-bottom-color:var(--coral)}
+.page-tab.active{color:var(--coral); border-bottom-color:var(--coral)}
 .tab-pill{
-  font-size:10px;font-weight:700;padding:2px 8px;border-radius:var(--radius-pill);
-  background:var(--whisper);color:var(--slate);
-  transition:all var(--std);letter-spacing:.3px;
+  font-size:10px; font-weight:700; padding:2px 7px;
+  border-radius:var(--radius-pill);
+  background:var(--whisper); color:var(--slate);
+  transition:all var(--std);
 }
-.page-tab.active .tab-pill{background:var(--coral-light);color:var(--coral-deep)}
+.page-tab.active .tab-pill{background:var(--coral-light); color:var(--coral-deep)}
 
-/* ── Main ───────────────────────────────────────────────────────────── */
-.main{max-width:1000px;margin:32px auto;padding:0 20px 80px}
+/* ── Main ────────────────────────────────────────────────────────── */
+.main{
+  max-width:1000px; margin:0 auto;
+  padding:clamp(20px,4vw,32px) clamp(14px,4vw,24px) 80px;
+}
 
-/* ── Panel anim ─────────────────────────────────────────────────────── */
+/* ── Panel animation ─────────────────────────────────────────────── */
 .page-panel{display:none}
-.page-panel.active{display:block;animation:fadeUp var(--slow) forwards}
+.page-panel.active{display:block; animation:fadeUp var(--slow) forwards}
 @keyframes fadeUp{
   from{opacity:0;transform:translateY(14px)}
   to  {opacity:1;transform:translateY(0)}
 }
 
-/* ── Card ───────────────────────────────────────────────────────────── */
+/* ── Card ────────────────────────────────────────────────────────── */
 .card{
-  background:var(--white);
-  border-radius:var(--radius);
-  padding:28px 32px;
-  box-shadow:var(--shadow);
-  margin-bottom:20px;
-  border:1px solid rgba(44,62,80,0.06);
+  background:var(--white); border-radius:var(--radius);
+  padding:clamp(20px,4vw,30px) clamp(16px,4vw,32px);
+  box-shadow:var(--shadow); margin-bottom:20px;
+  border:1px solid rgba(44,62,80,.06);
   transition:box-shadow var(--std);
 }
 .card:hover{box-shadow:var(--shadow-lg)}
-.card-header{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.card-header{display:flex; align-items:flex-start; gap:12px; margin-bottom:24px}
 .card-icon{
-  width:40px;height:40px;border-radius:10px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;font-size:18px;
+  width:40px; height:40px; border-radius:10px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; font-size:18px;
 }
 .card-icon.coral{background:var(--coral-light)}
-.card-icon.teal {background:var(--teal-mint)}
+.card-icon.teal{background:var(--teal-mint)}
 .card-header h2{
-  font-family:'Poppins',sans-serif;
-  font-size:17px;font-weight:700;color:var(--charcoal);letter-spacing:-.2px;
+  font-family:'Poppins',sans-serif; font-size:clamp(15px,2.5vw,17px);
+  font-weight:700; color:var(--charcoal); letter-spacing:-.2px; line-height:1.3;
 }
-.card-header p{font-size:12.5px;color:var(--slate);margin-top:3px}
+.card-header p{font-size:12.5px; color:var(--slate); margin-top:4px}
 
-/* ── Section label ──────────────────────────────────────────────────── */
+/* ── Section label ───────────────────────────────────────────────── */
 .section-label{
-  font-family:'Poppins',sans-serif;
-  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;
-  color:var(--coolgray);margin-bottom:14px;
-  display:flex;align-items:center;gap:8px;
+  font-family:'Poppins',sans-serif; font-size:11px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.9px; color:var(--coolgray);
+  margin-bottom:14px; display:flex; align-items:center; gap:8px;
 }
-.section-label::after{
-  content:'';flex:1;height:1px;background:var(--lightgray);
+.section-label::after{content:''; flex:1; height:1px; background:var(--lightgray)}
+
+/* ── Responsive grids ────────────────────────────────────────────── */
+.row-3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px; margin-bottom:4px;
+}
+.row-2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px; margin-bottom:4px;
+}
+@media(max-width:640px){
+  .row-3{grid-template-columns:1fr}
+  .row-2{grid-template-columns:1fr}
+}
+@media(min-width:641px) and (max-width:820px){
+  .row-3{grid-template-columns:1fr 1fr}
 }
 
-/* ── Grid ───────────────────────────────────────────────────────────── */
-.row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:4px}
-.row-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:4px}
-.field{margin-bottom:20px}
+.field{margin-bottom:18px}
 .field>label{
-  display:block;
-  font-family:'Inter',sans-serif;font-size:13px;font-weight:600;
-  color:var(--charcoal);margin-bottom:8px;letter-spacing:-.1px;
+  display:block; font-size:13px; font-weight:600; color:var(--charcoal);
+  margin-bottom:7px; letter-spacing:-.1px;
 }
-.hint{font-weight:400;color:var(--coolgray);font-size:11.5px}
+.hint{font-weight:400; color:var(--coolgray); font-size:11.5px}
 
 textarea{
-  width:100%;padding:11px 14px;
-  border:1.5px solid var(--lightgray);border-radius:var(--radius-sm);
-  font-family:'Menlo','Consolas',monospace;font-size:13.5px;line-height:1.65;
-  color:var(--charcoal);background:var(--whisper);
-  resize:vertical;outline:none;
+  width:100%; padding:11px 14px;
+  border:1.5px solid var(--lightgray); border-radius:var(--radius-sm);
+  font-family:'Menlo','Consolas',monospace; font-size:13px; line-height:1.65;
+  color:var(--charcoal); background:var(--whisper);
+  resize:vertical; outline:none;
   transition:border-color var(--fast),box-shadow var(--fast),background var(--fast);
 }
 textarea:focus{
-  border-color:var(--coral);background:var(--white);
+  border-color:var(--coral); background:var(--white);
   box-shadow:0 0 0 3px var(--coral-glow);
 }
 textarea::placeholder{color:var(--coolgray)}
 
-/* ── Custom Multi-Select ─────────────────────────────────────────────── */
+/* ── Multi-Select ────────────────────────────────────────────────── */
 .ms-wrap{position:relative}
 .ms-trigger{
-  width:100%;min-height:44px;padding:7px 36px 7px 12px;
-  border:1.5px solid var(--lightgray);border-radius:var(--radius-sm);
-  background:var(--whisper);cursor:pointer;
-  display:flex;align-items:center;flex-wrap:wrap;gap:5px;
+  width:100%; min-height:44px; padding:7px 36px 7px 12px;
+  border:1.5px solid var(--lightgray); border-radius:var(--radius-sm);
+  background:var(--whisper); cursor:pointer;
+  display:flex; align-items:center; flex-wrap:wrap; gap:5px;
   position:relative;
   transition:border-color var(--fast),box-shadow var(--fast),background var(--fast);
 }
-.ms-trigger:hover{border-color:var(--coolgray);background:var(--white)}
+.ms-trigger:hover{border-color:var(--coolgray); background:var(--white)}
 .ms-trigger.open{
-  border-color:var(--coral);background:var(--white);
+  border-color:var(--coral); background:var(--white);
   box-shadow:0 0 0 3px var(--coral-glow);
 }
 .ms-trigger::after{
-  content:'';position:absolute;right:13px;top:50%;
+  content:''; position:absolute; right:13px; top:50%;
   transform:translateY(-50%);
-  width:0;height:0;
-  border-left:5px solid transparent;border-right:5px solid transparent;
+  width:0; height:0;
+  border-left:5px solid transparent; border-right:5px solid transparent;
   border-top:6px solid var(--coolgray);
   pointer-events:none;
   transition:transform var(--fast),border-top-color var(--fast);
@@ -239,268 +233,289 @@ textarea::placeholder{color:var(--coolgray)}
   transform:translateY(-50%) rotate(180deg);
   border-top-color:var(--coral);
 }
+.ms-placeholder{color:var(--coolgray); font-size:13.5px; padding:2px 0}
 
-.ms-placeholder{color:var(--coolgray);font-size:13.5px;padding:2px 0}
-
-/* ── Chips ──────────────────────────────────────────────────────────── */
 .ms-chip{
-  padding:3px 9px;border-radius:var(--radius-xs);
-  font-size:12px;font-weight:600;
-  display:flex;align-items:center;gap:5px;
+  padding:3px 9px; border-radius:var(--radius-xs);
+  font-size:12px; font-weight:600;
+  display:flex; align-items:center; gap:5px;
   animation:chipPop var(--fast);
 }
 @keyframes chipPop{from{opacity:0;transform:scale(.80)}to{opacity:1;transform:scale(1)}}
-.ms-chip.coral{background:var(--coral-light);color:var(--coral-deep)}
-.ms-chip.teal {background:var(--teal-mint);color:var(--teal-deep)}
-.ms-chip.slate{background:var(--lightgray);color:var(--slate)}
+.ms-chip.coral{background:var(--coral-light); color:var(--coral-deep)}
+.ms-chip.teal {background:var(--teal-mint);   color:var(--teal-deep)}
+.ms-chip.slate{background:var(--lightgray);   color:var(--slate)}
 .ms-chip .rm{
-  cursor:pointer;opacity:.55;font-size:10px;line-height:1;
-  width:14px;height:14px;display:flex;align-items:center;justify-content:center;
-  border-radius:50%;transition:opacity var(--fast),background var(--fast);
+  cursor:pointer; opacity:.55; font-size:10px; line-height:1;
+  width:14px; height:14px; display:flex; align-items:center; justify-content:center;
+  border-radius:50%; transition:opacity var(--fast),background var(--fast);
 }
-.ms-chip .rm:hover{opacity:1;background:rgba(0,0,0,.12)}
+.ms-chip .rm:hover{opacity:1; background:rgba(0,0,0,.12)}
 
-/* ── Dropdown ───────────────────────────────────────────────────────── */
 .ms-dropdown{
-  display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;
-  background:var(--white);
-  border:1.5px solid var(--lightgray);
-  border-radius:var(--radius);
-  box-shadow:var(--shadow-lg);
-  z-index:300;overflow:hidden;
-  animation:dropIn var(--fast);
+  display:none; position:absolute; top:calc(100% + 6px); left:0; right:0;
+  background:var(--white); border:1.5px solid var(--lightgray);
+  border-radius:var(--radius); box-shadow:var(--shadow-lg);
+  z-index:400; overflow:hidden; animation:dropIn var(--fast);
+  max-height:280px; overflow-y:auto;
 }
 @keyframes dropIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
 .ms-dropdown.open{display:block}
 
 .ms-all{
-  padding:11px 14px;border-bottom:1px solid var(--lightgray);
-  display:flex;align-items:center;gap:10px;
-  cursor:pointer;font-size:12.5px;font-weight:700;color:var(--slate);
-  transition:background var(--fast);
+  padding:11px 14px; border-bottom:1px solid var(--lightgray);
+  display:flex; align-items:center; gap:10px;
+  cursor:pointer; font-size:12.5px; font-weight:700; color:var(--slate);
+  transition:background var(--fast); position:sticky; top:0;
+  background:var(--white); z-index:1;
 }
 .ms-all:hover{background:var(--whisper)}
 
 .ms-option{
-  padding:11px 14px;display:flex;align-items:center;gap:10px;
-  cursor:pointer;font-size:13.5px;color:var(--charcoal);
+  padding:11px 14px; display:flex; align-items:center; gap:10px;
+  cursor:pointer; font-size:13.5px; color:var(--charcoal);
   transition:background var(--fast);
-  border-bottom:1px solid rgba(44,62,80,0.04);
+  border-bottom:1px solid rgba(44,62,80,.04);
 }
 .ms-option:last-child{border-bottom:none}
 .ms-option:hover{background:var(--coral-light)}
-.ms-option:hover .opt-meta{background:var(--coral-light)}
 .ms-option input[type=checkbox]{
-  accent-color:var(--coral);width:15px;height:15px;cursor:pointer;flex-shrink:0
+  accent-color:var(--coral); width:15px; height:15px; cursor:pointer; flex-shrink:0
 }
 .ms-option .opt-meta{
-  font-size:10.5px;color:var(--slate);margin-left:auto;
-  background:var(--whisper);padding:2px 8px;border-radius:var(--radius-pill);
-  font-weight:600;transition:background var(--fast);
+  font-size:10.5px; color:var(--slate); margin-left:auto;
+  background:var(--whisper); padding:2px 8px; border-radius:var(--radius-pill);
+  font-weight:600;
 }
 
-/* ── Input tabs (paste/file) ────────────────────────────────────────── */
+/* ── Input tabs (Paste / Upload) ─────────────────────────────────── */
 .input-tabs{
-  display:flex;gap:0;margin-bottom:16px;
-  border:1.5px solid var(--lightgray);border-radius:var(--radius-sm);
-  overflow:hidden;width:fit-content;
+  display:flex; margin-bottom:16px;
+  border:1.5px solid var(--lightgray); border-radius:var(--radius-sm);
+  overflow:hidden; width:fit-content; max-width:100%;
 }
 .input-tab{
-  padding:8px 20px;border:none;background:none;cursor:pointer;
-  font-family:'Inter',sans-serif;font-size:13px;font-weight:600;
-  color:var(--coolgray);
-  transition:color var(--fast),background var(--fast);
-  display:flex;align-items:center;gap:6px;
+  padding:8px 18px; border:none; background:none; cursor:pointer;
+  font-family:'Inter',sans-serif; font-size:13px; font-weight:600;
+  color:var(--coolgray); transition:color var(--fast),background var(--fast);
+  display:flex; align-items:center; gap:6px; white-space:nowrap;
 }
 .input-tab+.input-tab{border-left:1.5px solid var(--lightgray)}
-.input-tab:hover{color:var(--slate);background:var(--whisper)}
-.input-tab.active{background:var(--coral);color:white}
+.input-tab:hover{color:var(--slate); background:var(--whisper)}
+.input-tab.active{background:var(--coral); color:white}
 
-/* ── Dropzone ───────────────────────────────────────────────────────── */
+/* ── Dropzone ────────────────────────────────────────────────────── */
 .dropzone{
-  border:2px dashed var(--lightgray);border-radius:var(--radius-sm);
-  padding:36px 20px;text-align:center;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;gap:8px;
-  color:var(--coolgray);font-size:14px;background:var(--whisper);
+  border:2px dashed var(--lightgray); border-radius:var(--radius-sm);
+  padding:clamp(24px,5vw,36px) 20px; text-align:center; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  color:var(--coolgray); font-size:14px; background:var(--whisper);
   transition:border-color var(--std),background var(--std),color var(--std);
 }
 .dropzone:hover,.dropzone.drag{
-  border-color:var(--coral);background:var(--coral-light);color:var(--coral-deep);
+  border-color:var(--coral); background:var(--coral-light); color:var(--coral-deep);
 }
 .dropzone.has-file{
-  border-color:var(--green);background:var(--green-tint);
-  color:var(--green);flex-direction:row;justify-content:center;
-  border-style:solid;
+  border-color:var(--green); background:var(--green-tint);
+  color:var(--green); flex-direction:row; justify-content:center; border-style:solid;
 }
-.dz-icon{font-size:30px}
+.dz-icon{font-size:28px}
 .remove-file{
-  background:none;border:none;cursor:pointer;color:var(--red);
-  font-size:17px;margin-left:8px;transition:transform var(--fast);
+  background:none; border:none; cursor:pointer; color:var(--red);
+  font-size:17px; margin-left:8px; transition:transform var(--fast);
 }
 .remove-file:hover{transform:scale(1.25)}
 
 .count-badge{
-  display:inline-flex;align-items:center;gap:6px;margin-top:8px;
-  background:var(--coral-light);color:var(--coral-deep);
-  padding:4px 14px;border-radius:var(--radius-pill);
-  font-size:12.5px;font-weight:700;border:1px solid var(--coral-mid);
+  display:inline-flex; align-items:center; gap:6px; margin-top:8px;
+  background:var(--coral-light); color:var(--coral-deep);
+  padding:4px 14px; border-radius:var(--radius-pill);
+  font-size:12.5px; font-weight:700; border:1px solid var(--coral-mid);
   animation:fadeUp var(--std);
 }
 
-/* ── Buttons ────────────────────────────────────────────────────────── */
+/* ── Buttons ─────────────────────────────────────────────────────── */
 .btn-primary{
-  width:100%;padding:14px;
+  width:100%; padding:14px;
   background:linear-gradient(135deg,var(--coral),var(--coral-deep));
-  color:white;border:none;border-radius:var(--radius-sm);
-  font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:9px;
-  transition:transform var(--fast),box-shadow var(--fast);
-  margin-top:4px;
-  box-shadow:var(--shadow-btn-coral);
-  letter-spacing:-.1px;
+  color:white; border:none; border-radius:var(--radius-sm);
+  font-family:'Poppins',sans-serif; font-size:15px; font-weight:700;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  gap:9px; transition:transform var(--fast),box-shadow var(--fast);
+  margin-top:6px; box-shadow:var(--shadow-btn-coral); letter-spacing:-.1px;
 }
-.btn-primary:hover{transform:translateY(-2px) scale(1.01);box-shadow:0 6px 22px rgba(255,107,107,0.48)}
-.btn-primary:active{transform:translateY(0) scale(1)}
-
+.btn-primary:hover{transform:translateY(-2px) scale(1.01); box-shadow:0 6px 22px rgba(255,107,107,.48)}
+.btn-primary:active{transform:none; box-shadow:var(--shadow-btn-coral)}
 .btn-primary.teal-style{
   background:linear-gradient(135deg,var(--teal),var(--teal-deep));
   box-shadow:var(--shadow-btn-teal);
 }
-.btn-primary.teal-style:hover{box-shadow:0 6px 22px rgba(78,205,196,0.50)}
+.btn-primary.teal-style:hover{box-shadow:0 6px 22px rgba(78,205,196,.50)}
 
 .btn-ghost{
-  padding:10px 20px;background:var(--whisper);color:var(--slate);
-  border:1.5px solid var(--lightgray);border-radius:var(--radius-sm);
-  font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;
-  cursor:pointer;transition:all var(--fast);
-  display:inline-flex;align-items:center;gap:6px;
+  padding:10px 20px; background:var(--whisper); color:var(--slate);
+  border:1.5px solid var(--lightgray); border-radius:var(--radius-sm);
+  font-family:'Inter',sans-serif; font-size:13.5px; font-weight:600;
+  cursor:pointer; transition:all var(--fast);
+  display:inline-flex; align-items:center; gap:6px;
 }
-.btn-ghost:hover{background:var(--lightgray);color:var(--charcoal);border-color:var(--coolgray)}
+.btn-ghost:hover{background:var(--lightgray); color:var(--charcoal); border-color:var(--coolgray)}
 
-/* ── Alert ──────────────────────────────────────────────────────────── */
+/* ── Alert ───────────────────────────────────────────────────────── */
 .alert{
-  padding:13px 16px;border-radius:var(--radius-sm);
-  font-size:13.5px;margin-bottom:18px;
-  display:flex;align-items:center;gap:9px;
-  animation:fadeUp var(--std);
+  padding:12px 16px; border-radius:var(--radius-sm);
+  font-size:13.5px; margin-bottom:16px;
+  display:flex; align-items:flex-start; gap:9px; animation:fadeUp var(--std);
+  line-height:1.5;
 }
-.alert.error{background:var(--red-tint);color:var(--red);border:1px solid rgba(212,24,61,.20)}
+.alert.error{background:var(--red-tint); color:var(--red); border:1px solid rgba(212,24,61,.20)}
 
-/* ── Info box ───────────────────────────────────────────────────────── */
+/* ── Info box ────────────────────────────────────────────────────── */
 .info-box{
-  background:var(--teal-mint);border:1px solid rgba(78,205,196,.35);
-  border-radius:var(--radius-sm);padding:14px 18px;
-  font-size:13px;color:var(--teal-deep);margin-bottom:22px;
-  display:flex;gap:10px;align-items:flex-start;line-height:1.65;
+  background:var(--teal-mint); border:1px solid rgba(78,205,196,.35);
+  border-radius:var(--radius-sm); padding:14px 18px;
+  font-size:13px; color:var(--teal-deep); margin-bottom:22px;
+  display:flex; gap:10px; align-items:flex-start; line-height:1.65;
 }
 .info-box strong{color:var(--charcoal)}
-.info-box .info-icon{font-size:17px;flex-shrink:0;margin-top:1px}
+.info-box .info-icon{font-size:17px; flex-shrink:0; margin-top:1px}
 
-/* ── Result animation ───────────────────────────────────────────────── */
+/* ── Result animation ────────────────────────────────────────────── */
 .result-enter{animation:resultPop var(--slow) cubic-bezier(.34,1.48,.64,1)}
 @keyframes resultPop{
   from{opacity:0;transform:scale(.97) translateY(10px)}
   to  {opacity:1;transform:scale(1) translateY(0)}
 }
 
-/* ── Stat grid ──────────────────────────────────────────────────────── */
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin:20px 0}
+/* ── Stat grid ───────────────────────────────────────────────────── */
+.stat-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px; margin:20px 0;
+}
+@media(max-width:480px){.stat-grid{grid-template-columns:1fr 1fr}}
 .stat-box{
-  padding:20px 16px;border-radius:var(--radius-sm);text-align:center;
-  transition:transform var(--std);cursor:default;
+  padding:clamp(14px,3vw,20px) 16px;
+  border-radius:var(--radius-sm); text-align:center;
+  transition:transform var(--std); cursor:default;
 }
 .stat-box:hover{transform:translateY(-3px)}
-.stat-value{font-family:'Poppins',sans-serif;font-size:32px;font-weight:800;letter-spacing:-1px;line-height:1}
-.stat-label{font-size:11.5px;font-weight:600;margin-top:7px;opacity:.75;font-family:'Inter',sans-serif}
-.stat-box.coral{background:var(--coral-light);color:var(--coral-deep)}
-.stat-box.blue  {background:var(--blue-soft);color:var(--blue)}
-.stat-box.green {background:var(--green-soft);color:var(--green)}
+.stat-value{
+  font-family:'Poppins',sans-serif; font-size:clamp(24px,5vw,32px);
+  font-weight:800; letter-spacing:-1px; line-height:1;
+}
+.stat-label{font-size:11.5px; font-weight:600; margin-top:7px; opacity:.75}
+.stat-box.coral{background:var(--coral-light); color:var(--coral-deep)}
+.stat-box.blue {background:var(--blue-soft);   color:var(--blue)}
+.stat-box.green{background:var(--green-soft);  color:var(--green)}
 
-/* ── Summary chips ──────────────────────────────────────────────────── */
+/* ── Summary chips ───────────────────────────────────────────────── */
 .summary-row{
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  margin-bottom:20px;padding-bottom:20px;
+  display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+  margin-bottom:20px; padding-bottom:20px;
   border-bottom:1px solid var(--lightgray);
 }
 .summary-row-label{
-  font-size:11px;font-weight:700;font-family:'Poppins',sans-serif;
-  color:var(--coolgray);text-transform:uppercase;letter-spacing:.6px;flex-shrink:0;
+  font-size:11px; font-weight:700; font-family:'Poppins',sans-serif;
+  color:var(--coolgray); text-transform:uppercase; letter-spacing:.6px; flex-shrink:0;
 }
-.stag{padding:4px 12px;border-radius:var(--radius-pill);font-size:12px;font-weight:600}
-.stag.coral{background:var(--coral-light);color:var(--coral-deep)}
-.stag.green{background:var(--green-soft);color:var(--green)}
-.stag.blue {background:var(--blue-soft);color:var(--blue)}
-.stag.teal {background:var(--teal-mint);color:var(--teal-deep)}
+.stag{padding:4px 12px; border-radius:var(--radius-pill); font-size:12px; font-weight:600}
+.stag.coral{background:var(--coral-light); color:var(--coral-deep)}
+.stag.green{background:var(--green-soft);  color:var(--green)}
+.stag.blue {background:var(--blue-soft);   color:var(--blue)}
+.stag.teal {background:var(--teal-mint);   color:var(--teal-deep)}
 
-/* ── SQL box ────────────────────────────────────────────────────────── */
-.sql-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.sql-header-left{display:flex;align-items:center;gap:9px}
+/* ── SQL box ─────────────────────────────────────────────────────── */
+.sql-header{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; gap:10px}
+.sql-header-left{display:flex; align-items:center; gap:9px; flex-wrap:wrap}
 .sql-label{
-  font-family:'Poppins',sans-serif;
-  font-size:13.5px;font-weight:700;color:var(--charcoal);
+  font-family:'Poppins',sans-serif; font-size:13.5px; font-weight:700; color:var(--charcoal);
 }
 .sql-type-badge{
-  font-size:10px;font-weight:700;padding:3px 10px;border-radius:var(--radius-pill);
-  text-transform:uppercase;letter-spacing:.5px;
+  font-size:10px; font-weight:700; padding:3px 10px;
+  border-radius:var(--radius-pill); text-transform:uppercase; letter-spacing:.5px;
 }
-.sql-type-badge.insert{background:var(--coral-light);color:var(--coral-deep)}
-.sql-type-badge.select{background:var(--teal-mint);color:var(--teal-deep)}
+.sql-type-badge.insert{background:var(--coral-light); color:var(--coral-deep)}
+.sql-type-badge.select{background:var(--teal-mint);   color:var(--teal-deep)}
 
 .copy-btn{
-  padding:7px 16px;background:var(--whisper);
-  border:1.5px solid var(--lightgray);border-radius:var(--radius-sm);
-  font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;
-  cursor:pointer;color:var(--slate);
-  transition:all var(--fast);display:flex;align-items:center;gap:5px;
+  flex-shrink:0; padding:7px 14px;
+  background:var(--whisper); border:1.5px solid var(--lightgray);
+  border-radius:var(--radius-sm);
+  font-family:'Inter',sans-serif; font-size:12.5px; font-weight:600;
+  cursor:pointer; color:var(--slate);
+  transition:all var(--fast); display:flex; align-items:center; gap:5px;
 }
-.copy-btn:hover{background:var(--coral-light);border-color:var(--coral-mid);color:var(--coral-deep)}
-.copy-btn.copied{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.copy-btn:hover{background:var(--coral-light); border-color:var(--coral-mid); color:var(--coral-deep)}
+.copy-btn.copied{background:var(--green-soft); border-color:var(--green); color:var(--green)}
 
 .sql-box{
-  background:#1C2532;color:#CDD3DC;
-  border-radius:var(--radius-sm);padding:22px;
+  background:#1C2532; color:#CDD3DC;
+  border-radius:var(--radius-sm);
+  padding:clamp(14px,3vw,22px);
   font-family:'Menlo','Consolas','Courier New',monospace;
-  font-size:12.5px;line-height:1.80;
-  max-height:420px;overflow-y:auto;
-  white-space:pre;
+  font-size:clamp(11px,1.8vw,12.5px); line-height:1.8;
+  max-height:clamp(240px,45vh,420px); overflow-y:auto;
+  white-space:pre; overflow-x:auto;
   border:1px solid rgba(255,255,255,.04);
 }
-.sql-box::-webkit-scrollbar{width:6px}
-.sql-box::-webkit-scrollbar-track{background:rgba(255,255,255,.04);border-radius:3px}
-.sql-box::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:3px}
+.sql-box::-webkit-scrollbar{width:5px; height:5px}
+.sql-box::-webkit-scrollbar-track{background:rgba(255,255,255,.04); border-radius:3px}
+.sql-box::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18); border-radius:3px}
 
 .download-btn{
-  width:100%;padding:13px;margin-top:14px;
+  width:100%; padding:13px; margin-top:14px;
   background:linear-gradient(135deg,var(--teal),var(--teal-deep));
-  color:white;border:none;border-radius:var(--radius-sm);
-  font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;cursor:pointer;
+  color:white; border:none; border-radius:var(--radius-sm);
+  font-family:'Poppins',sans-serif; font-size:14px; font-weight:700; cursor:pointer;
   transition:transform var(--fast),box-shadow var(--fast);
-  display:flex;align-items:center;justify-content:center;gap:8px;
+  display:flex; align-items:center; justify-content:center; gap:8px;
   box-shadow:var(--shadow-btn-teal);
 }
-.download-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(78,205,196,0.50)}
+.download-btn:hover{transform:translateY(-1px); box-shadow:0 6px 20px rgba(78,205,196,.50)}
 .download-btn:active{transform:none}
 
 .reset-row{margin-top:14px}
 
-/* ── Divider ────────────────────────────────────────────────────────── */
-.divider{border:none;border-top:1px solid var(--lightgray);margin:22px 0}
+/* ── Divider ─────────────────────────────────────────────────────── */
+.divider{border:none; border-top:1px solid var(--lightgray); margin:22px 0}
 
-/* ── Responsive ─────────────────────────────────────────────────────── */
-@media(max-width:680px){
-  .row-3,.row-2{grid-template-columns:1fr}
-  .stat-grid{grid-template-columns:repeat(2,1fr)}
+/* ── Mobile-specific overrides ───────────────────────────────────── */
+@media(max-width:480px){
+  :root{--header-h:56px; --nav-h:48px}
+  .logo-text p{display:none}
   .header-badge{display:none}
-  .page-tab{padding:13px 14px;font-size:13px}
-  .card{padding:22px 18px}
-  .header-inner{height:60px}
-  .page-nav{top:60px}
+  .logo-mark{width:34px; height:34px; font-size:16px}
+  .logo-text h1{font-size:14px}
+
+  /* Tabs take equal widths and fill full nav */
+  .page-nav-inner{padding:0}
+  .page-tab{flex:1; justify-content:center; padding:0 10px; font-size:12px; gap:5px}
+  .tab-pill{display:none}
+
+  .card{border-radius:10px}
+  .input-tabs{width:100%}
+  .input-tab{flex:1; justify-content:center; padding:8px 10px}
+
+  .btn-primary{font-size:14px; padding:13px}
+  .btn-ghost{width:100%; justify-content:center}
+
+  .copy-btn{padding:7px 10px; font-size:11.5px}
+  .sql-header{flex-direction:column; align-items:flex-start}
+  .copy-btn{align-self:flex-end}
+}
+
+@media(min-width:481px) and (max-width:640px){
+  :root{--header-h:60px}
+  .header-badge{display:none}
+  .page-tab{padding:0 16px; font-size:13px}
+  .tab-pill{font-size:9px; padding:2px 6px}
 }
 </style>
 </head>
 <body>
 
-<!-- ── Header ──────────────────────────────────────────────────────── -->
+<!-- ── Header ──────────────────────────────────────────────────── -->
 <header class="header">
   <div class="header-inner">
     <div class="logo-area">
@@ -514,31 +529,26 @@ textarea::placeholder{color:var(--coolgray)}
   </div>
 </header>
 
-<!-- ── Page Navigation ─────────────────────────────────────────────── -->
+<!-- ── Page Navigation ─────────────────────────────────────────── -->
 <nav class="page-nav">
   <div class="page-nav-inner">
     <button class="page-tab active" onclick="switchPage('generate',this)">
-      <span>🛠️</span>
-      Generate INSERT SQL
+      <span>🛠️</span> Generate INSERT SQL
       <span class="tab-pill">DML</span>
     </button>
     <button class="page-tab" onclick="switchPage('missing',this)">
-      <span>🔍</span>
-      Find Missing Pincodes
+      <span>🔍</span> Find Missing Pincodes
       <span class="tab-pill">DQL</span>
     </button>
   </div>
 </nav>
 
-<!-- ── Main ────────────────────────────────────────────────────────── -->
+<!-- ── Main ────────────────────────────────────────────────────── -->
 <div class="main">
 
-  <!-- ══════════════════════════════════════════════════════════════
-       PAGE 1 : GENERATE INSERT SQL
-  ══════════════════════════════════════════════════════════════════ -->
+  <!-- ══ PAGE 1: GENERATE INSERT SQL ══════════════════════════════ -->
   <div class="page-panel active" id="page-generate">
 
-    <!-- Form card -->
     <div class="card" id="genFormCard">
       <div class="card-header">
         <div class="card-icon coral">🗂️</div>
@@ -550,6 +560,7 @@ textarea::placeholder{color:var(--coolgray)}
 
       <div class="section-label">Step 1 — Select mapping configuration</div>
       <div class="row-3">
+
         <div class="field">
           <label>Providers</label>
           <div class="ms-wrap" id="ms-provider">
@@ -610,14 +621,15 @@ textarea::placeholder{color:var(--coolgray)}
             </div>
           </div>
         </div>
-      </div>
+
+      </div><!-- /row-3 -->
 
       <hr class="divider"/>
       <div class="section-label">Step 2 — Add pincodes</div>
 
-      <div class="input-tabs" style="margin-bottom:16px">
-        <button class="input-tab active" id="genTabPasteBtn" onclick="switchInputTab('paste',this)">✏️ Paste</button>
-        <button class="input-tab" id="genTabFileBtn" onclick="switchInputTab('file',this)">📁 Upload File</button>
+      <div class="input-tabs">
+        <button class="input-tab active" onclick="switchInputTab('paste',this)">✏️ Paste</button>
+        <button class="input-tab" onclick="switchInputTab('file',this)">📁 Upload File</button>
       </div>
 
       <div id="gen-tab-paste">
@@ -626,7 +638,9 @@ textarea::placeholder{color:var(--coolgray)}
           <textarea id="pinText" rows="5"
             placeholder="560001&#10;560002&#10;560003&#10;or: 560001, 560002, 560003"
             oninput="updatePinCount()"></textarea>
-          <span id="pinCount" class="count-badge" style="display:none">📍 <span id="pinCountNum"></span> pincodes detected</span>
+          <span id="pinCount" class="count-badge" style="display:none">
+            📍 <span id="pinCountNum"></span> pincodes detected
+          </span>
         </div>
       </div>
 
@@ -650,11 +664,13 @@ textarea::placeholder{color:var(--coolgray)}
         </div>
       </div>
 
-      <div class="alert error" id="genErrorBox" style="display:none">⚠️ <span id="genErrorMsg"></span></div>
+      <div class="alert error" id="genErrorBox" style="display:none">
+        ⚠️ <span id="genErrorMsg"></span>
+      </div>
       <button class="btn-primary" onclick="generateInsert()">🛠️&nbsp; Generate INSERT SQL</button>
-    </div>
+    </div><!-- /genFormCard -->
 
-    <!-- Result card -->
+    <!-- Result -->
     <div class="card result-enter" id="genResultCard" style="display:none">
       <div class="card-header">
         <div class="card-icon teal">✅</div>
@@ -684,14 +700,12 @@ textarea::placeholder{color:var(--coolgray)}
       <div class="reset-row">
         <button class="btn-ghost" onclick="resetGen()">← Back to form</button>
       </div>
-    </div>
+    </div><!-- /genResultCard -->
 
   </div><!-- /page-generate -->
 
 
-  <!-- ══════════════════════════════════════════════════════════════
-       PAGE 2 : FIND MISSING PINCODES
-  ══════════════════════════════════════════════════════════════════ -->
+  <!-- ══ PAGE 2: FIND MISSING PINCODES ════════════════════════════ -->
   <div class="page-panel" id="page-missing">
 
     <div class="card" id="missingFormCard">
@@ -735,11 +749,13 @@ textarea::placeholder{color:var(--coolgray)}
         </div>
       </div>
 
-      <div class="alert error" id="missingErrorBox" style="display:none">⚠️ <span id="missingErrorMsg"></span></div>
+      <div class="alert error" id="missingErrorBox" style="display:none">
+        ⚠️ <span id="missingErrorMsg"></span>
+      </div>
       <button class="btn-primary teal-style" onclick="generateMissing()">🔍&nbsp; Generate SELECT Query</button>
-    </div>
+    </div><!-- /missingFormCard -->
 
-    <!-- Missing result card -->
+    <!-- Result -->
     <div class="card result-enter" id="missingResultCard" style="display:none">
       <div class="card-header">
         <div class="card-icon teal">📋</div>
@@ -763,7 +779,7 @@ textarea::placeholder{color:var(--coolgray)}
       <div class="reset-row">
         <button class="btn-ghost" onclick="resetMissing()">← Back to form</button>
       </div>
-    </div>
+    </div><!-- /missingResultCard -->
 
   </div><!-- /page-missing -->
 
@@ -771,12 +787,14 @@ textarea::placeholder{color:var(--coolgray)}
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
-// ── State ─────────────────────────────────────────────────────────────────────
+// ── State ─────────────────────────────────────────────────────────
 const msState = {
   provider: new Set(), vertical: new Set(), svctype: new Set(),
   'missing-provider': new Set()
 };
-const chipColor = { provider:'coral', vertical:'slate', svctype:'teal', 'missing-provider':'coral' };
+const chipColor = {
+  provider:'coral', vertical:'slate', svctype:'teal', 'missing-provider':'coral'
+};
 const chipPlaceholder = {
   provider:'Select providers…', vertical:'Select verticals…',
   svctype:'Select service types…', 'missing-provider':'Select vendors to check…'
@@ -786,18 +804,18 @@ let genInputTab = 'paste';
 let uploadedPincodes = [];
 let generatedSQL = { gen:'', missing:'' };
 
-// ── Page switching ─────────────────────────────────────────────────────────────
+// ── Page switching ─────────────────────────────────────────────────
 function switchPage(name, btn) {
   document.querySelectorAll('.page-panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.page-tab').forEach(b => b.classList.remove('active'));
-  document.getElementById('page-'+name).classList.add('active');
+  document.getElementById('page-' + name).classList.add('active');
   btn.classList.add('active');
 }
 
-// ── Multi-select ──────────────────────────────────────────────────────────────
+// ── Multi-select core ──────────────────────────────────────────────
 function toggleDropdown(id) {
-  const dd  = document.getElementById(`ms-${id}-dropdown`);
-  const tr  = document.getElementById(`ms-${id}-trigger`);
+  const dd   = document.getElementById(`ms-${id}-dropdown`);
+  const tr   = document.getElementById(`ms-${id}-trigger`);
   const open = dd.classList.contains('open');
   document.querySelectorAll('.ms-dropdown').forEach(d => d.classList.remove('open'));
   document.querySelectorAll('.ms-trigger').forEach(t => t.classList.remove('open'));
@@ -821,12 +839,15 @@ function toggleOption(id, val) {
 }
 
 function selectAll(id) {
-  const allCb  = document.getElementById(`ms-${id}-all`);
-  const opts   = document.querySelectorAll(`#ms-${id}-dropdown input[data-val]`);
-  const set    = msState[id];
-  const check  = !allCb.checked;
+  const allCb = document.getElementById(`ms-${id}-all`);
+  const opts  = document.querySelectorAll(`#ms-${id}-dropdown input[data-val]`);
+  const set   = msState[id];
+  const check = !allCb.checked;
   allCb.checked = check;
-  opts.forEach(cb => { cb.checked = check; check ? set.add(cb.dataset.val) : set.delete(cb.dataset.val); });
+  opts.forEach(cb => {
+    cb.checked = check;
+    check ? set.add(cb.dataset.val) : set.delete(cb.dataset.val);
+  });
   renderTrigger(id);
 }
 
@@ -844,7 +865,7 @@ function renderTrigger(id) {
   trigger.querySelectorAll('.ms-chip,.ms-placeholder').forEach(el => el.remove());
   if (set.size === 0) {
     const span = document.createElement('span');
-    span.className = 'ms-placeholder';
+    span.className   = 'ms-placeholder';
     span.textContent = chipPlaceholder[id];
     trigger.appendChild(span);
     return;
@@ -853,12 +874,12 @@ function renderTrigger(id) {
     const label = val.split('|')[0];
     const chip  = document.createElement('span');
     chip.className = `ms-chip ${color}`;
-    chip.innerHTML = `${label} <span class="rm" onclick="event.stopPropagation();toggleOption('${id}','${val.replace(/'/g,"\\'")}')">✕</span>`;
+    chip.innerHTML  = `${label} <span class="rm" onclick="event.stopPropagation();toggleOption('${id}','${val.replace(/'/g,"\\'")}')">✕</span>`;
     trigger.appendChild(chip);
   });
 }
 
-// ── Input tab (paste / file) ──────────────────────────────────────────────────
+// ── Input tab (paste / file) ───────────────────────────────────────
 function switchInputTab(name, btn) {
   genInputTab = name;
   document.querySelectorAll('.input-tab').forEach(t => t.classList.remove('active'));
@@ -871,11 +892,11 @@ function updatePinCount() {
   const pins = parsePinText(document.getElementById('pinText').value);
   const el   = document.getElementById('pinCount');
   const num  = document.getElementById('pinCountNum');
-  if (pins.length > 0) { el.style.display=''; num.textContent=pins.length; }
-  else                 { el.style.display='none'; }
+  if (pins.length > 0) { el.style.display = ''; num.textContent = pins.length; }
+  else                 { el.style.display = 'none'; }
 }
 
-// ── File handling ─────────────────────────────────────────────────────────────
+// ── File handling ──────────────────────────────────────────────────
 function handleDrop(e) {
   e.preventDefault();
   document.getElementById('dropzone').classList.remove('drag');
@@ -893,7 +914,7 @@ function processFile(file) {
         const lines  = e.target.result.split('\n');
         const header = lines[0].toLowerCase().split(',').map(h => h.trim().replace(/"/g,''));
         const idx    = header.findIndex(h => h === 'pincode');
-        if (idx < 0) return showError('gen','CSV must have a column named "pincode"');
+        if (idx < 0) return showError('gen', 'CSV must have a column named "pincode"');
         for (let i = 1; i < lines.length; i++) {
           const p = parseInt(lines[i].split(',')[idx]);
           if (!isNaN(p)) pins.push(p);
@@ -908,7 +929,7 @@ function processFile(file) {
       }
       uploadedPincodes = pins;
       setDropzoneDone(file.name, pins.length);
-    } catch(err) { showError('gen','Could not parse file: '+err.message); }
+    } catch(err) { showError('gen', 'Could not parse file: ' + err.message); }
   };
   file.name.toLowerCase().endsWith('.csv') ? reader.readAsText(file) : reader.readAsArrayBuffer(file);
 }
@@ -945,17 +966,17 @@ function collectPincodes() {
   return [...new Set([...uploadedPincodes, ...parsePinText(el.value)])];
 }
 
-// ── Error helpers ─────────────────────────────────────────────────────────────
+// ── Error helpers ──────────────────────────────────────────────────
 function showError(page, msg) {
-  const box = document.getElementById(page+'ErrorBox');
-  const txt = document.getElementById(page+'ErrorMsg');
+  const box = document.getElementById(page + 'ErrorBox');
+  const txt = document.getElementById(page + 'ErrorMsg');
   txt.textContent = msg; box.style.display = 'flex';
 }
 function clearError(page) {
-  document.getElementById(page+'ErrorBox').style.display = 'none';
+  document.getElementById(page + 'ErrorBox').style.display = 'none';
 }
 
-// ── GENERATE INSERT SQL ───────────────────────────────────────────────────────
+// ── Generate INSERT SQL ────────────────────────────────────────────
 function generateInsert() {
   clearError('gen');
   const providers    = [...msState.provider];
@@ -963,22 +984,21 @@ function generateInsert() {
   const serviceTypes = [...msState.svctype];
   const pincodes     = collectPincodes();
 
-  if (!providers.length)    return showError('gen','Please select at least one provider.');
-  if (!verticals.length)    return showError('gen','Please select at least one vertical.');
-  if (!serviceTypes.length) return showError('gen','Please select at least one service type.');
-  if (!pincodes.length)     return showError('gen','No valid pincodes found. Please paste or upload some.');
+  if (!providers.length)    return showError('gen', 'Please select at least one provider.');
+  if (!verticals.length)    return showError('gen', 'Please select at least one vertical.');
+  if (!serviceTypes.length) return showError('gen', 'Please select at least one service type.');
+  if (!pincodes.length)     return showError('gen', 'No valid pincodes found. Please paste or upload some.');
 
-  const updatedBy = 'serviceability-dashboard';
-  const now       = new Date().toLocaleString();
+  const updatedBy  = 'serviceability-dashboard';
+  const now        = new Date().toLocaleString();
   const provValues = providers.map(p => {
     const [name, type] = p.split('|');
     return `('${name}','${type}')`;
   }).join(',\n          ');
-
-  const vertArr  = verticals.map(v  => `'${v}'`).join(', ');
-  const svcArr   = serviceTypes.map(s => `'${s}'`).join(', ');
-  const pinArr   = pincodes.join(', ');
-  const maxRows  = pincodes.length * verticals.length * providers.length * serviceTypes.length;
+  const vertArr = verticals.map(v  => `'${v}'`).join(', ');
+  const svcArr  = serviceTypes.map(s => `'${s}'`).join(', ');
+  const pinArr  = pincodes.join(', ');
+  const maxRows = pincodes.length * verticals.length * providers.length * serviceTypes.length;
 
   const sql =
 `-- ================================================================
@@ -1053,12 +1073,11 @@ END $$;`;
 
   generatedSQL.gen = sql;
 
-  // Summary row
   const sr = document.getElementById('genSummaryRow');
   sr.innerHTML = '<span class="summary-row-label">Summary</span>';
-  providers.forEach(p => sr.insertAdjacentHTML('beforeend',`<span class="stag coral">${p.split('|')[0]}</span>`));
-  verticals.forEach(v => sr.insertAdjacentHTML('beforeend',`<span class="stag green">${v}</span>`));
-  serviceTypes.forEach(s => sr.insertAdjacentHTML('beforeend',`<span class="stag blue">${s}</span>`));
+  providers.forEach(p    => sr.insertAdjacentHTML('beforeend', `<span class="stag coral">${p.split('|')[0]}</span>`));
+  verticals.forEach(v    => sr.insertAdjacentHTML('beforeend', `<span class="stag green">${v}</span>`));
+  serviceTypes.forEach(s => sr.insertAdjacentHTML('beforeend', `<span class="stag blue">${s}</span>`));
 
   document.getElementById('statPincodes').textContent = pincodes.length;
   document.getElementById('statCombos').textContent   = pincodes.length * verticals.length;
@@ -1073,21 +1092,21 @@ END $$;`;
 function resetGen() {
   document.getElementById('genResultCard').style.display = 'none';
   document.getElementById('genFormCard').style.display   = '';
-  document.getElementById('pinText').value = '';
+  document.getElementById('pinText').value      = '';
   document.getElementById('pinTextExtra').value = '';
   document.getElementById('pinCount').style.display = 'none';
   uploadedPincodes = [];
   removeFile({ stopPropagation:()=>{} });
 }
 
-// ── GENERATE MISSING PINCODES SELECT ─────────────────────────────────────────
+// ── Generate Missing Pincodes SELECT ──────────────────────────────
 function generateMissing() {
   clearError('missing');
   const vendors = [...msState['missing-provider']];
-  if (!vendors.length) return showError('missing','Please select at least one vendor.');
+  if (!vendors.length) return showError('missing', 'Please select at least one vendor.');
 
-  const now      = new Date().toLocaleString();
-  const inList   = vendors.map(v => `'${v}'`).join(', ');
+  const now    = new Date().toLocaleString();
+  const inList = vendors.map(v => `'${v}'`).join(', ');
 
   const sql =
 `-- ================================================================
@@ -1112,10 +1131,9 @@ ORDER BY vs.pincode;`;
 
   generatedSQL.missing = sql;
 
-  // Summary
   const sr = document.getElementById('missingSummaryRow');
   sr.innerHTML = '<span class="summary-row-label">Checking vendors</span>';
-  vendors.forEach(v => sr.insertAdjacentHTML('beforeend',`<span class="stag teal">${v}</span>`));
+  vendors.forEach(v => sr.insertAdjacentHTML('beforeend', `<span class="stag teal">${v}</span>`));
 
   document.getElementById('missingSqlBox').textContent       = sql;
   document.getElementById('missingFormCard').style.display   = 'none';
@@ -1129,13 +1147,13 @@ function resetMissing() {
   document.getElementById('missingFormCard').style.display   = '';
 }
 
-// ── Copy & Download ───────────────────────────────────────────────────────────
+// ── Copy & Download ────────────────────────────────────────────────
 function copySQL(page) {
   const btnId = page === 'gen' ? 'genCopyBtn' : 'missingCopyBtn';
   navigator.clipboard.writeText(generatedSQL[page]).then(() => {
     const btn = document.getElementById(btnId);
     btn.textContent = '✅ Copied!'; btn.classList.add('copied');
-    setTimeout(()=>{ btn.textContent='📋 Copy'; btn.classList.remove('copied'); },2200);
+    setTimeout(() => { btn.textContent = '📋 Copy'; btn.classList.remove('copied'); }, 2200);
   });
 }
 
@@ -1145,7 +1163,7 @@ function downloadSQL(page) {
   const a    = document.createElement('a');
   a.href = url;
   if (page === 'gen') {
-    const provs = [...msState.provider].map(p=>p.split('|')[0]).join('-');
+    const provs = [...msState.provider].map(p => p.split('|')[0]).join('-');
     const verts = [...msState.vertical].join('-');
     a.download = `serviceability_insert_${provs}_${verts}_${Date.now()}.sql`;
   } else {
